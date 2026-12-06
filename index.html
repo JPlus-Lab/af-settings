@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Server settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a facility operations notice pinned up for the research team: clear, a little official, friendly.
+   IDEA: the laminated rules placard by the security checkpoint at a research facility.
+   PICTURE: a placard with a hazard-stripe edge listing the six rules that matter most, large.
+   COLOUR and TYPE: deep facility slate, the Test server's violet as the dominant field, hazard amber as the accent; Chakra Petch for stencilled headings, Inter for text.
+   LAYOUT: title and placard on a violet band, then ruled tables per section, each setting once, changes flagged. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f8,#15161c);--ink:light-dark(#1b1a24,#ecebf3);--mut:light-dark(#5d5a6e,#a5a2b8);--line:light-dark(#dddbe7,#2b2c37);--card:light-dark(#ffffff,#1d1e26);--vi:#5b3fc4;--vi2:#3a2788;--amb:#f5b52e;--chg:light-dark(#8a5a00,#f5b52e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(160deg,var(--vi) 0%,var(--vi2) 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{font:600 14px/1.3 Inter,sans-serif;color:#d9d0ff;margin:0 0 10px}
+h1{font:700 clamp(34px,5vw,52px)/1.05 "Chakra Petch",sans-serif;margin:0 0 16px;text-wrap:balance}
+.facts{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.lead{margin:0;color:#ece8ff;max-width:46ch}
+.plac{background:#fbfaf4;color:#1b1a24;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(10,5,40,.35)}
+.stripe{height:16px;background:repeating-linear-gradient(-45deg,var(--amb) 0 14px,#1b1a24 14px 28px)}
+.plac h2{font:700 15px/1 "Chakra Petch",sans-serif;letter-spacing:.02em;margin:18px 22px 6px;color:#4a3a92}
+.plac dl{margin:0;padding:4px 22px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+.plac div.r{padding:12px 0;border-top:1px solid #e6e3d6}
+.plac dt{font-size:13px;color:#5d5a6e}
+.plac dd{margin:2px 0 0;font:700 clamp(20px,2.4vw,26px)/1.15 "Chakra Petch",sans-serif}
+.note{background:var(--card);border-bottom:1px solid var(--line)}
+.note .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-size:15px;color:var(--mut)}
+.note b{color:var(--ink)}
+.tag{display:inline-block;font:600 12px/1 Inter,sans-serif;padding:4px 8px;border-radius:6px;background:var(--amb);color:#1b1a24;margin-inline-start:8px;vertical-align:2px}
+nav.scroll{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:10px max(5vw,16px);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+section{max-width:1180px;margin:0 auto 36px}
+section h2{font:700 30px/1.1 "Chakra Petch",sans-serif;margin:0 0 4px}
+section p.sub{margin:0 0 14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child td{border-top:0}
+td.s b{display:block;font-weight:600}
+td.s span{display:block;font-size:14px;color:var(--mut)}
+td.v{text-align:right;font-weight:600;white-space:nowrap;width:34%}
+td.v small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+tr.c td.v{color:var(--chg)}
+.foot{color:var(--mut);font-size:14px;text-align:center;padding-bottom:40px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+@media(max-width:900px){nav.scroll{position:static}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table,tbody,tr,td{display:block}td.v{text-align:left;width:auto;border-top:0;padding-top:0;white-space:normal}td.v small{display:inline;margin-inline-start:8px;white-space:nowrap}}
+@media(max-width:420px){.plac dl{grid-template-columns:minmax(0,1fr)}td{padding:12px 14px}td.v{width:40%}}
+</style></head><body>
+<header class="hero band"><div class="wrap">
+ <div>
+  <p class="kick">Abiotic Factor dedicated server</p>
+  <h1 id="title">Test server: how this world plays</h1>
+  <ul class="facts" id="facts"></ul>
+  <p class="lead">Everything the server is set to, in one place. Ask the host for the password, then search the server name under Join Game, or use the join code they send you.</p>
+ </div>
+ <div class="plac" aria-label="Main rules"><div class="stripe"></div><h2>Main rules</h2><dl id="key"></dl></div>
+</div></header>
+<div class="note band" style="padding-block:16px"><div class="wrap" id="sum"></div></div>
+<nav class="scroll" id="nav" aria-label="Sections"></nav>
+<main class="band" id="main"></main>
+<p class="foot" id="foot"></p>
+<script>
+{
+const META={"name": "Abiotic Factor", "world": "-", "max": 6, "updated": ""};const ROWS=[{"n": "GameDifficulty", "t": "enum", "d": 1, "g": "General", "l": "Difficulty", "s": "How many enemies there are and how aggressive and quick to react they are. Normal is the intended experience. Hard and Apocalyptic make fights more frequent and more dangerous.", "o": {"1": "Normal", "2": "Hard", "3": "Apocalyptic"}, "v": null}, {"n": "HardcoreMode", "t": "bool", "d": false, "g": "General", "l": "Hardcore mode", "s": "Each character gets one life. If you die, that character is gone for good and you start a new one. Turning this on also locks the difficulty to Apocalyptic.", "o": {}, "v": null}, {"n": "AllowIronMode", "t": "bool", "d": true, "g": "General", "l": "Allow Iron Mode job", "s": "Allows the extra-tough Iron Mode job option when making a character. It only matters when Hardcore mode is on.", "o": {}, "v": null}, {"n": "DeathPenalties", "t": "enum", "d": 1, "g": "General", "l": "On death, keep...", "s": "What you keep when you die and respawn. Anything you don't keep drops in a bag where you died, so you can go back for it. With 'Destroy all', it's gone for good.", "o": {"0": "Keep everything", "1": "Keep equipped + hotbar", "2": "Keep hotbar", "3": "Keep equipped", "4": "Lose all incl. hotbar", "5": "Destroy all"}, "v": null}, {"n": "DurabilityLossOnDeathMultiplier", "t": "float", "d": 0.1, "g": "General", "l": "Durability lost on death", "s": "How much durability the items you keep lose each time you respawn. 0.1 means they lose 10%. 0 means no loss.", "o": {}, "v": null}, {"n": "FirstTimeStartingWeapon", "t": "enum", "d": 0, "g": "General", "l": "Starting weapon", "s": "The weapon a brand-new character starts with. 'None' is the normal start, where you make your first weapon yourself.", "o": {"0": "None", "1": "Shiv", "2": "Desk leg", "3": "Kitchen knife", "4": "Starter baton", "5": "Pipe club", "6": "Random"}, "v": null}, {"n": "ShowDeathMessages", "t": "bool", "d": true, "g": "General", "l": "Show death messages", "s": "Posts a message in chat when someone dies.", "o": {}, "v": null}, {"n": "AllowRecipeSharing", "t": "bool", "d": true, "g": "General", "l": "Allow recipe sharing", "s": "Lets players share recipes they've unlocked with each other, so not everyone has to research everything.", "o": {}, "v": null}, {"n": "AllowPagers", "t": "bool", "d": true, "g": "General", "l": "Allow pagers", "s": "Pagers show where your teammates are. Turn off for a more lost-in-the-facility feel.", "o": {}, "v": null}, {"n": "AllowTransmog", "t": "bool", "d": true, "g": "General", "l": "Allow transmog", "s": "Lets players change how their gear looks without changing its stats.", "o": {}, "v": null}, {"n": "AllowCharacterReset", "t": "bool", "d": true, "g": "General", "l": "Allow character reset", "s": "Lets players change their character's job, skills and traits later instead of being stuck with their first choices.", "o": {}, "v": null}, {"n": "HostAccessPlayerCorpses", "t": "bool", "d": true, "g": "General", "l": "Host can open death bags", "s": "Lets the host open other players' death bags, for example to bring back someone's gear.", "o": {}, "v": null}, {"n": "DisableResearchMinigame", "t": "bool", "d": false, "g": "General", "l": "Skip research minigame", "s": "Skips the research mini-game, so new recipes unlock straight away when you research something.", "o": {}, "v": null}, {"n": "DayNightCycleState", "t": "enum", "d": 0, "g": "World", "l": "Day/night", "s": "A normal day and night cycle, or lock the clock to always day or always night. Nights are more dangerous.", "o": {"0": "Normal cycle", "1": "Always day", "2": "Always night"}, "v": null}, {"n": "DayNightCycleSpeedMultiplier", "t": "float", "d": 1, "g": "World", "l": "Day/night speed", "s": "How fast the in-game clock runs. Higher means shorter days and nights, lower means longer ones.", "o": {}, "v": null}, {"n": "PowerSocketsOffAtNight", "t": "bool", "d": true, "g": "World", "l": "Power off at night", "s": "When on, the facility's wall power cuts out at night, so anything plugged into sockets stops until morning unless you have your own power.", "o": {}, "v": null}, {"n": "WeatherFrequency", "t": "enum", "d": 3, "g": "World", "l": "Weather frequency", "s": "How often weather events happen.", "o": {"1": "Never", "2": "Rare", "3": "Normal", "4": "Often", "5": "Daily"}, "v": null}, {"n": "LootRespawnEnabled", "t": "bool", "d": false, "g": "World", "l": "Loot respawns", "s": "When on, resources and loot around the facility slowly come back after being taken. When off, once an area is looted it stays empty.", "o": {}, "v": null}, {"n": "SinkRefillRate", "t": "float", "d": 1, "g": "World", "l": "Sink refill rate", "s": "How quickly sinks and similar water sources refill after use. 0 means they never refill.", "o": {}, "v": null}, {"n": "TaintedSinkWater", "t": "bool", "d": false, "g": "World", "l": "Tainted sink water", "s": "Makes sink water dirty, so it needs purifying before it's safe to drink.", "o": {}, "v": null}, {"n": "RadiationDealsDamage", "t": "bool", "d": false, "g": "World", "l": "Radiation damages health", "s": "Makes radiation hurt your health directly, on top of its usual effects.", "o": {}, "v": null}, {"n": "InvisibleRadiation", "t": "bool", "d": false, "g": "World", "l": "Invisible radiation", "s": "Hides the usual radiation warnings, so you need a Geiger counter to know where it's dangerous.", "o": {}, "v": null}, {"n": "HomeWorlds", "t": "bool", "d": true, "g": "World", "l": "Home Worlds portals", "s": "Turns the Home Worlds portals on or off.", "o": {}, "v": null}, {"n": "StructuralSupportLimit", "t": "int", "d": 5, "g": "World", "l": "Stacking height limit", "s": "How high furniture and other placed items can be stacked on top of each other. 0 removes the limit.", "o": {}, "v": null}, {"n": "BridgeSupports", "t": "int", "d": 2, "g": "World", "l": "Bridge supports needed", "s": "How many supports a bridge or walkway needs to stay up. Lower makes building across gaps easier.", "o": {}, "v": null}, {"n": "StorageByTag", "t": "bool", "d": true, "g": "World", "l": "Containers only take matching items", "s": "Some containers only take certain kinds of items, like food in fridges. Turn off to let any container hold anything.", "o": {}, "v": null}, {"n": "PlayerFurnitureDestruction", "t": "bool", "d": false, "g": "World", "l": "Furniture destroyed at 0 durability", "s": "When something you built drops to 0 durability, it's destroyed for good. When off, it's packed back up into an item instead, so you don't lose it.", "o": {}, "v": null}, {"n": "EnemySpawnRate", "t": "float", "d": 1, "g": "Enemies", "l": "Enemy spawn rate", "s": "How many enemies spawn. 2 means roughly twice as many, 0.5 roughly half.", "o": {}, "v": null}, {"n": "EnemyHealthMultiplier", "t": "float", "d": 1, "g": "Enemies", "l": "Enemy health", "s": "How much health enemies have. Higher means they take longer to kill.", "o": {}, "v": null}, {"n": "EnemyPlayerDamageMultiplier", "t": "float", "d": 1, "g": "Enemies", "l": "Enemy damage to players", "s": "How hard enemies hit players.", "o": {}, "v": null}, {"n": "EnemyDeployableDamageMultiplier", "t": "float", "d": 1, "g": "Enemies", "l": "Enemy damage to deployables", "s": "How much damage enemies do to things you've built and placed, like barricades, traps and turrets.", "o": {}, "v": null}, {"n": "DetectionSpeedMultiplier", "t": "float", "d": 1, "g": "Enemies", "l": "Enemy detection speed", "s": "How quickly enemies notice you. Higher makes sneaking past them harder.", "o": {}, "v": null}, {"n": "EnemyAccuracy", "t": "enum", "d": 2, "g": "Enemies", "l": "Enemy accuracy", "s": "How often enemy ranged attacks hit you.", "o": {"0": "Pathetic", "1": "Low", "2": "Default", "3": "High", "4": "Precise"}, "v": null}, {"n": "ApocalypticAbilities", "t": "bool", "d": false, "g": "Enemies", "l": "Apocalyptic abilities", "s": "Gives every enemy the extra abilities they normally only use on Apocalyptic difficulty.", "o": {}, "v": null}, {"n": "MaximizeEnemySpawns", "t": "bool", "d": false, "g": "Enemies", "l": "Maximise enemy spawns", "s": "Uses every possible enemy spawn point, so areas are as crowded as they can get.", "o": {}, "v": null}, {"n": "DamageToAlliesMultiplier", "t": "float", "d": 0.5, "g": "Players", "l": "Friendly fire damage", "s": "How much damage you do to other players. 0 turns friendly fire off, 0.5 is half damage, and 1 or more is full PvP.", "o": {}, "v": null}, {"n": "HungerSpeedMultiplier", "t": "float", "d": 1, "g": "Players", "l": "Hunger speed", "s": "How fast you get hungry. Lower means you eat less often. 0 means you never get hungry.", "o": {}, "v": null}, {"n": "ThirstSpeedMultiplier", "t": "float", "d": 1, "g": "Players", "l": "Thirst speed", "s": "How fast you get thirsty. Lower means you drink less often. 0 means you never get thirsty.", "o": {}, "v": null}, {"n": "FatigueSpeedMultiplier", "t": "float", "d": 1, "g": "Players", "l": "Fatigue speed", "s": "How fast you get tired and need to sleep. 0 means you never get tired.", "o": {}, "v": null}, {"n": "ContinenceSpeedMultiplier", "t": "float", "d": 1, "g": "Players", "l": "Toilet need speed", "s": "How fast you need the toilet. 0 means you never need to go.", "o": {}, "v": null}, {"n": "BonusPerkPoints", "t": "int", "d": 0, "g": "Players", "l": "Bonus perk points", "s": "Extra points to spend on traits when making a character. A negative number gives fewer points.", "o": {}, "v": null}, {"n": "PlayerXPGainMultiplier", "t": "float", "d": 1, "g": "Players", "l": "XP gain", "s": "How fast your skills level up. 2 means twice as fast. 0 means skills never level up.", "o": {}, "v": null}, {"n": "BaseInventorySize", "t": "int", "d": 12, "g": "Players", "l": "Inventory size (no backpack)", "s": "How many inventory slots you have before you find a backpack.", "o": {}, "v": null}, {"n": "ItemStackSizeMultiplier", "t": "float", "d": 1, "g": "Items", "l": "Stack size", "s": "How many of an item fit in one slot. 2 doubles every stack.", "o": {}, "v": null}, {"n": "ItemWeightMultiplier", "t": "float", "d": 1, "g": "Items", "l": "Item weight", "s": "How heavy items are. Lower means you can carry more before you slow down.", "o": {}, "v": null}, {"n": "ItemDurabilityMultiplier", "t": "float", "d": 1, "g": "Items", "l": "Item durability", "s": "How long tools, weapons and armour last before they break. Higher lasts longer.", "o": {}, "v": null}, {"n": "FoodSpoilSpeedMultiplier", "t": "float", "d": 1, "g": "Items", "l": "Food spoil speed", "s": "How fast food goes off. 0 means food never spoils.", "o": {}, "v": null}, {"n": "RefrigerationEffectivenessMultiplier", "t": "float", "d": 1, "g": "Items", "l": "Fridge effectiveness", "s": "How well fridges and freezers slow food spoiling. Higher keeps food fresh longer.", "o": {}, "v": null}];
+const hx=s=>{try{return new TextDecoder().decode(new Uint8Array((s.match(/../g)||[]).map(b=>parseInt(b,16))))}catch(e){return ''}};
+const fromHash=()=>{const p=location.hash.slice(1).split('-');if(p[0]!=='s'||p.length<4+ROWS.length)return false;
+ const n=hx(p[1]),w=hx(p[2]),m=parseInt(p[3],36);if(n)META.name=n;if(w)META.world=w;if(m>0)META.max=m;META.updated='';
+ ROWS.forEach((r,i)=>{const t=p[4+i];if(t===undefined||t==='')return;
+  if(r.t==='bool')r.v=t==='1';else if(r.t==='float')r.v=parseInt(t,36)/100;else r.v=parseInt(t,36)-100});return true};
+fromHash();
+const hx=s=>{try{return new TextDecoder().decode(new Uint8Array((s.match(/../g)||[]).map(b=>parseInt(b,16))))}catch(e){return ''}};
+const fromHash=()=>{const p=location.hash.slice(1).split('-');if(p[0]!=='s'||p.length<4+ROWS.length)return false;
+ const n=hx(p[1]),w=hx(p[2]),m=parseInt(p[3],36);if(n)META.name=n;if(w)META.world=w;if(m>0)META.max=m;META.updated='';
+ ROWS.forEach((r,i)=>{const t=p[4+i];if(t===undefined||t==='')return;
+  if(r.t==='bool')r.v=t==='1';else if(r.t==='float')r.v=parseInt(t,36)/100;else r.v=parseInt(t,36)-100});return true};
+fromHash();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=x=>{const n=Number(x);return Number.isInteger(n)?n.toFixed(1).replace(/\.0$/,''):String(+n.toFixed(2))};
+const show=(r,x)=>{if(r.t==='bool')return (x===true||String(x).toLowerCase()==='true')?'On':'Off';
+ if(r.t==='enum')return r.o[String(parseInt(x))]??String(x);
+ if(r.t==='int')return String(parseInt(x));
+ const n=num(x);return (r.n!=='DurabilityLossOnDeathMultiplier'&&/Multiplier$|SpawnRate$/.test(r.n))||r.n==='SinkRefillRate'?n+'×':n};
+const val=r=>r.v===null||r.v===undefined?r.d:r.v;
+const changed=r=>r.v!==null&&r.v!==undefined&&show(r,r.v)!==show(r,r.d);
+const by={};ROWS.forEach(r=>by[r.n]=r);
+document.getElementById('title').textContent=META.name+' server: how this world plays';
+document.getElementById('facts').innerHTML=['World: '+META.world,'Up to '+META.max+' players','PC, PlayStation and Xbox'].map(f=>'<li>'+esc(f)+'</li>').join('');
+const key=[['GameDifficulty','Difficulty'],['DeathPenalties','When you die you keep'],['DamageToAlliesMultiplier','Friendly fire'],['PlayerXPGainMultiplier','XP gain'],['EnemyPlayerDamageMultiplier','Enemy damage'],['LootRespawnEnabled','Loot respawns']];
+document.getElementById('key').innerHTML=key.map(([n,l])=>{const r=by[n];return '<div class="r"><dt>'+esc(l)+'</dt><dd>'+esc(show(r,val(r)))+(changed(r)?'<span class="tag">changed</span>':'')+'</dd></div>'}).join('');
+const nc=ROWS.filter(changed).length;
+document.getElementById('sum').innerHTML=nc?'<span><b>'+nc+' setting'+(nc>1?'s':'')+'</b> changed from the game’s normal rules. They’re marked <span class="tag" style="margin:0">changed</span> below.</span>':'<span><b>Standard rules.</b> Every setting is at the game’s normal value, so this plays like a regular Abiotic Factor game.</span>';
+const groups=[['General','Survival basics','Difficulty, death and the main gameplay switches.'],['World','The facility','Time of day, power, weather and building.'],['Enemies','Enemies','How many there are and how hard they hit.'],['Players','Your character','Needs, XP, perks and friendly fire.'],['Items','Items and food','Stacking, weight, durability and spoilage.']];
+document.getElementById('nav').innerHTML=groups.map(([g,t])=>'<a href="#'+g.toLowerCase()+'">'+esc(t)+'</a>').join('');
+document.getElementById('main').innerHTML=groups.map(([g,t,d])=>'<section id="'+g.toLowerCase()+'"><h2>'+esc(t)+'</h2><p class="sub">'+esc(d)+'</p><table><tbody>'+ROWS.filter(r=>r.g===g).map(r=>{const c=changed(r);return '<tr'+(c?' class="c"':'')+'><td class="s"><b>'+esc(r.l)+'</b>'+(r.s?'<span>'+esc(r.s)+'</span>':'')+'</td><td class="v">'+esc(show(r,val(r)))+(c?'<small>normally '+esc(show(r,r.d))+'</small>':'')+'</td></tr>'}).join('')+'</tbody></table></section>').join('');
+document.getElementById('foot').textContent=META.updated?'Settings as of '+META.updated+'.':''
+;window.addEventListener('hashchange',()=>location.reload());
+window.addEventListener('hashchange',()=>location.reload());
+}
+</script>
+</body></html>
